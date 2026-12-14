@@ -11,13 +11,101 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header id="header" class="site-header liquid-header">
-      <a class="brand" href="/" aria-label="Ashutosh Yadav, homepage"><svg viewBox="0 0 34 32" aria-hidden="true"><path d="M3 27 17 4l14 23M10 27l7-12 7 12"/></svg><span>ASHUTOSH</span></a>
-      <p class="nav-caption">ECE student.<br>Software & electronics.</p>
-      <nav class="desktop-nav" aria-label="Main navigation"><a href="/work/">Work</a><a href="/practice/">Skills</a><a href="/about/">About</a><a class="pill liquid-contact" href="/contact/">Contact</a></nav>
-      <button class="menu-toggle pill" aria-haspopup="dialog">Menu <span>+</span></button>
+    <div id="site-intro" class="site-intro" aria-hidden="true">
+      <div class="intro-stage">
+        <svg class="intro-blueprint" viewBox="0 0 220 220" fill="none">
+          <circle class="intro-ring r1" cx="110" cy="110" r="78"/>
+          <circle class="intro-ring r2" cx="110" cy="110" r="98"/>
+          <path class="intro-ticks" d="M110 12v14M110 194v14M12 110h14M194 110h14"/>
+        </svg>
+        <div class="intro-mark-wrap">
+          <svg class="intro-logo" viewBox="0 0 34 32" fill="none">
+            <defs>
+              <linearGradient id="intro-gold-glint" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="30" y2="28">
+                <stop offset="0" stop-color="#f5f8fc"/>
+                <stop offset=".52" stop-color="#f0c869"/>
+                <stop offset="1" stop-color="#f5f8fc"/>
+              </linearGradient>
+            </defs>
+            <path class="intro-stroke s1" pathLength="100" d="M17 3 4 28h5.6L19.8 8.38"/>
+            <path class="intro-stroke s2" pathLength="100" d="M17 3 30 28h-5.5L17.05 13.67"/>
+            <path class="intro-stroke s3" pathLength="100" d="M7.02 22.2 21.48 22.2"/>
+            <path class="intro-stroke s4" pathLength="100" d="M9.6 28 21.48 22.2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <header id="header" class="site-header">
+      <a class="brand" href="/" aria-label="Ashutosh Yadav, homepage"><svg viewBox="0 0 34 32" aria-hidden="true"><path d="M17 3 4 28h5.6L19.8 8.38M17 3 30 28h-5.5L17.05 13.67M7.02 22.2 21.48 22.2M9.6 28 21.48 22.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="/about/">About</a><a href="/work/">Work</a><a href="/practice/">Skills</a><a href="/contact/">Contact</a></nav>
+      <button class="menu-toggle" aria-haspopup="dialog" aria-label="Open navigation menu">Menu <span>+</span></button>
     </header>
     <main id="main" tabindex="-1"></main>
+    <button id="ai-fab" class="ai-fab" type="button" aria-haspopup="dialog" aria-controls="ai-drawer" aria-label="Open Qelzo, Ashutosh's on-device AI model and Vision Lab">
+      <svg class="ai-fab-logo" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="qelzo-fab-gold" x1="5" y1="4" x2="18" y2="29" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f3e7d0"/><stop offset=".55" stop-color="#d7c5a5"/><stop offset="1" stop-color="#bda682"/>
+          </linearGradient>
+          <linearGradient id="qelzo-fab-glass" x1="18" y1="5" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#756956"/><stop offset=".5" stop-color="#4b4235"/><stop offset="1" stop-color="#8a7c65"/>
+          </linearGradient>
+        </defs>
+        <polygon points="20.9,4.1 11.6,4.1 13.6,8.9 18.8,8.9" fill="url(#qelzo-fab-gold)"/>
+        <polygon points="10.6,4.7 4.2,15.7 9.7,15.7 12.9,10.2" fill="url(#qelzo-fab-gold)"/>
+        <polygon points="4.2,16.9 10.6,28.0 12.9,22.5 9.7,16.9" fill="url(#qelzo-fab-gold)"/>
+        <polygon points="11.6,28.6 20.2,28.6 16.4,23.8 13.6,23.8" fill="url(#qelzo-fab-gold)"/>
+        <polygon points="19.5,10.2 22.7,15.7 28.2,15.7 21.9,4.7" fill="url(#qelzo-fab-glass)" stroke="#d8cab2" stroke-opacity=".55" stroke-width=".6" stroke-linejoin="round"/>
+        <polygon points="24.7,23.0 28.2,16.9 22.7,16.9 21.5,19.0" fill="url(#qelzo-fab-glass)" stroke="#d8cab2" stroke-opacity=".55" stroke-width=".6" stroke-linejoin="round"/>
+        <polygon points="28.9,30.4 18.8,17.8 15.5,20.4 23.5,30.4" fill="url(#qelzo-fab-glass)" stroke="#e7d9bf" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+      </svg>
+      <span>Ask Qelzo</span>
+    </button>
+    <dialog id="ai-drawer" class="ai-drawer" aria-labelledby="ai-drawer-title">
+      <div class="ai-drawer-head">
+        <div>
+          <p class="ai-eyebrow">QELZO · <span class="ai-badge">ON-DEVICE AI</span></p>
+          <h2 id="ai-drawer-title">Qelzo <em>Neural Studio</em></h2>
+        </div>
+        <button type="button" class="ai-close" data-close="ai-drawer">Close ×</button>
+      </div>
+      <div class="ai-tabs" role="tablist" aria-label="Qelzo Studio modes">
+        <button type="button" role="tab" aria-selected="true" class="ai-tab is-active" data-ai-tab="chat"><small>01</small>Ask Qelzo</button>
+        <button type="button" role="tab" aria-selected="false" class="ai-tab" data-ai-tab="lab"><small>02</small>Vision Lab</button>
+      </div>
+      <div class="ai-panel ai-panel-chat" data-ai-panel="chat" role="tabpanel">
+        <div class="ai-messages" aria-live="polite"></div>
+        <div class="ai-prompts" aria-label="Suggested questions"></div>
+        <form id="ai-chat-form" class="ai-chat-form">
+          <label class="message-label" for="ai-chat-input">Ask Qelzo</label>
+          <input id="ai-chat-input" name="q" autocomplete="off" placeholder="Ask Qelzo about Tivzo, ESP32, skills, or contact…">
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+      <div class="ai-panel ai-panel-lab" data-ai-panel="lab" role="tabpanel" hidden>
+        <div class="ai-lab-intro">
+          <p>Draw any digit (<strong>0–9</strong>) below. A custom-trained Int8 neural network (<code>784 → 96 → 48 → 10</code>) classifies your strokes and visualizes hidden-neuron activations live in your browser.</p>
+        </div>
+        <div class="ai-lab-top">
+          <div class="ai-pad-wrap">
+            <canvas id="ai-draw-pad" width="196" height="196" aria-label="Digit drawing pad"></canvas>
+            <div class="ai-pad-tools">
+              <button type="button" class="ai-clear-btn" data-ai-clear>Clear pad</button>
+              <div class="ai-sample-buttons"></div>
+            </div>
+          </div>
+          <div class="ai-pred-card">
+            <span class="ai-eyebrow">PREDICTION</span>
+            <strong class="ai-pred-digit" data-ai-pred-digit>—</strong>
+            <p class="ai-pred-meta" data-ai-pred-meta>Draw a digit (0–9) or tap a sample</p>
+            <div class="ai-prob-bars" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="ai-viz-card">
+          <canvas id="ai-net-viz" width="320" height="114" aria-label="Live neural network layer activations"></canvas>
+        </div>
+      </div>
+    </dialog>
     <dialog id="menu" class="menu-dialog"><div class="menu-top"><span>ASHUTOSH</span><button data-close="menu">Close ×</button></div><nav aria-label="Mobile navigation"><a href="/work/"><small>01</small>Work</a><a href="/practice/"><small>02</small>Skills</a><a href="/about/"><small>03</small>About</a><a href="/contact/"><small>04</small>Let’s talk</a></nav><p>A little curiosity goes a long way.</p></dialog>
     <div id="page-transition" aria-hidden="true">
       <svg class="transition-silk" viewBox="0 0 1000 1000" preserveAspectRatio="none">

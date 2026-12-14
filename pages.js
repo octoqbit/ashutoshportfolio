@@ -11,51 +11,182 @@ export function projectCard(p, i) {
   return `<article class="project project-${i}" data-reveal><a href="/work/${p.slug}/" aria-label="Explore ${p.title}"><div class="project-image" style="background:${p.color}"><img src="/media/${p.image}" alt="${p.caption}" loading="lazy"><span class="project-tag">${p.label}</span></div><div class="project-caption"><div><p class="eyebrow">0${i + 1} / ${p.type.toUpperCase()}</p><h3>${p.title}</h3></div><p>${p.description}</p></div></a></article>`;
 }
 export function workSection(full = false) {
-  return `<section class="work-section section-pad" id="work"><div class="section-rail"><span>${full ? 'MY PORTFOLIO' : '01 / MY WORK'}</span><span>SOFTWARE & COMMUNITY</span></div><div class="work-heading" data-reveal><h${full ? '1' : '2'}>${full ? 'My work.<br><em>My ideas.</em>' : 'Ideas I’m<br><em>bringing to life.</em>'}</h${full ? '1' : '2'}><div><p class="eyebrow">A CLOSER LOOK</p><p>Three projects I’ve been building: Attendly, Tivzo, and the website for CYGNUS, the technical club I run.</p>${full ? `<span class="text-link">${String(projects.length).padStart(2, '0')} / SELECTED PROJECTS</span>` : `<a class="text-link" href="/work/">Explore my work</a>`}</div></div><div class="project-grid">${(full ? projects : projects.slice(0, 3)).map(projectCard).join('')}</div></section>`;
+  return `<section class="work-section section-pad" id="work"><div class="section-rail"><span>${full ? 'MY PORTFOLIO' : '01 / MY WORK'}</span><span>SOFTWARE, AI & COMMUNITY</span></div><div class="work-heading" data-reveal><h${full ? '1' : '2'}>${full ? 'My work.<br><em>My ideas.</em>' : 'Ideas I’m<br><em>bringing to life.</em>'}</h${full ? '1' : '2'}><div><p class="eyebrow">A CLOSER LOOK</p><p>Projects I’ve been building: Attendly, Tivzo, the CYGNUS technical club website, and Qelzo — my on-device AI model currently under progress.</p>${full ? `<span class="text-link">${String(projects.length).padStart(2, '0')} / SELECTED PROJECTS</span>` : `<a class="text-link" href="/work/">Explore my work</a>`}</div></div><div class="project-grid">${projects.map(projectCard).join('')}</div></section>`;
 }
 function practiceRows() {
   return practices.map(p => `<article class="practice-row" data-reveal><div><p class="eyebrow">${p.number} / SKILLS</p><h3>${p.title}</h3><p>${p.text}</p><span class="practice-tags">${p.tags}</span><a href="/work/" class="text-link">See my work</a></div><div class="practice-visual"><span>${p.subtitle}</span><img src="/media/${p.image}" alt="${p.alt}" width="1536" height="1024" loading="lazy" decoding="async"><span>${p.number} / THINKING + MAKING</span></div></article>`).join('');
 }
+function skyWorkCards() {
+  const featuredSlugs = ['tivzo', 'attendly', 'qelzo'];
+  const featured = featuredSlugs.map(slug => projects.find(p => p.slug === slug)).filter(Boolean);
+  const tilts = ['-3.6deg', '1.1deg', '-2.4deg'];
+  const shifts = ['20px', '-22px', '36px'];
+  const accents = ['#f4c542', '#cbd5fb', '#cbe4f9'];
+  return featured.map((p, i) => `<article class="sky-card sky-card-${i} project" style="--card-tilt:${tilts[i]};--card-shift:${shifts[i]};--card-accent:${accents[i]}" data-reveal>
+    <a href="/work/${p.slug}/" aria-label="Explore ${p.title}">
+      <div class="sky-card-frame project-image" style="background:${p.color}">
+        <img src="/media/${p.image}" alt="${p.caption}" loading="lazy">
+        ${p.status === 'Under progress' ? '<span class="sky-card-badge">UNDER PROGRESS</span>' : ''}
+      </div>
+      <div class="sky-card-meta">
+        <div>
+          <span class="sky-card-type">${(p.status === 'Under progress' ? `${p.type} · Under progress` : p.type).toUpperCase()}</span>
+          <h3>${p.title}</h3>
+        </div>
+        <span class="sky-card-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </article>`).join('');
+}
+
 export function home() {
-  return `<div class="home-page">
-    <section class="journey" id="journey" aria-label="An introduction through a digital portal">
-      <div class="journey-stage">
-        <div class="journey-background">
-        <div class="portal-picture"><picture><source media="(max-width: 760px)" srcset="/media/portal-full/mobile/0000.webp"><img src="/media/portal-full/desktop/0000.webp" alt="A sculptural portal standing over a quiet ocean" fetchpriority="high" width="2912" height="1600"></picture><canvas id="portal-sequence" aria-hidden="true"></canvas></div>
-        <div class="passage-layer" aria-hidden="true"><div class="passage-fallback">${Array.from({length:10},(_,i)=>`<i style="--ring:${i}"></i>`).join('')}</div><div id="passage-canvas"></div></div>
-        <div class="arrival-picture beyond-world" role="img" aria-label="A stone path across the lagoon leads to a platform and revolving Ashutosh mark">
-          <div class="beyond-composition">
-            <img class="beyond-landscape" src="/media/beyond-platform.webp" alt="" width="1672" height="941" fetchpriority="low" decoding="async">
-            <span class="beyond-fallback-path" aria-hidden="true"></span>
-            <span class="beyond-logo-shadow" aria-hidden="true"></span>
-            <div class="beyond-logo-anchor" aria-hidden="true"><svg class="beyond-logo" viewBox="0 0 40 38" fill="none">
-              <defs><linearGradient id="beyond-metal" x1="6" y1="4" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#fff7db"/><stop offset=".24" stop-color="#e4d2a4"/><stop offset=".48" stop-color="#77684b"/><stop offset=".55" stop-color="#f6e8c4"/><stop offset="1" stop-color="#9b8964"/></linearGradient><path id="beyond-mark" d="M3 27 17 4l14 23M10 27l7-12 7 12"/></defs>
-              <g transform="translate(2 2)" stroke-width="2.7" stroke-linejoin="miter">
-                <use href="#beyond-mark" transform="translate(2.4 1.6)" stroke="#514b3e"/>
-                <use href="#beyond-mark" transform="translate(1.8 1.2)" stroke="#6a604b"/>
-                <use href="#beyond-mark" transform="translate(1.2 .8)" stroke="#88795b"/>
-                <use href="#beyond-mark" transform="translate(.6 .4)" stroke="#c0ac82"/>
-                <use href="#beyond-mark" stroke="url(#beyond-metal)"/>
-              </g>
-            </svg></div>
-          </div>
-          <div class="beyond-view" aria-hidden="true"></div>
-          <div class="beyond-golden" aria-hidden="true"></div>
-        </div>
-        </div>
-        <div class="scene-shade" aria-hidden="true"></div>
-        <div class="scene-topline"><span></span></div>
-        <div class="hero-copy scene-copy"><h1>Hi, I’m Ashutosh.<br>I build and explore.</h1><p>Second-year ECE student at BTKIT.<br>Software, microcontrollers, and robotics.</p><a href="#work" class="text-link">Explore my work </a></div>
-        <div class="passage-copy" data-beat="first"><p class="eyebrow">IMAGINE</p><h2>Find your<br><em>angle.</em></h2><p>A different way of looking at things.</p></div>
-        <div class="passage-copy" data-beat="second"><p class="eyebrow">CREATE</p><h2>Give it<br><em>dimension.</em></h2><p>Bring the idea into the world.</p></div>
-        <div class="arrival-copy scene-copy"><p class="eyebrow">A NEW PERSPECTIVE</p><h2>Ideas in motion.<br><em>A world of my own.</em></h2><a href="#work" class="text-link">Explore my work </a></div>
-        <div class="journey-bottom"><a href="#journey" class="scroll-cue" data-travel=".52">Scroll to explore </a><nav aria-label="Introduction chapters"><a href="#journey" data-travel="0" class="active"><small>01</small>Portal</a><a href="#journey" data-travel=".52"><small>02</small>Tunnel</a><a href="#journey" data-travel=".82"><small>03</small>Beyond</a></nav><button class="motion-toggle" aria-pressed="false">Pause motion</button></div>
-        <div class="scene-progress" aria-hidden="true"><i></i></div><div class="scene-reveal" aria-hidden="true"></div>
+  return `<div class="home-page sky-home">
+    <div class="sky-traveller" aria-hidden="true">
+      <div class="sky-pose sky-pose-sit">
+        <img src="/media/sky-sit.webp" alt="" width="572" height="760" fetchpriority="high">
+        <svg class="sky-yoyo" viewBox="0 0 32 164" fill="none">
+          <line class="sky-yoyo-string" x1="16" y1="0" x2="16" y2="118" stroke="#1b222a" stroke-width="1.65" stroke-linecap="round"/>
+          <g class="sky-yoyo-disc" transform="translate(16 128)">
+            <circle r="11" fill="#1b222a" stroke="#f3f7fb" stroke-width="1.8"/>
+            <path d="M-6.5 0H6.5M0 -6.5V6.5" stroke="#f0b42988" stroke-width="1.3" stroke-linecap="round"/>
+            <circle r="4.1" fill="#f0b429"/>
+          </g>
+        </svg>
+      </div>
+      <div class="sky-pose sky-pose-fall">
+        <svg class="sky-air-aura" viewBox="0 0 420 440" fill="none">
+          <path class="sky-air-line l1" d="M56 360 C 42 275, 48 180, 72 88"/>
+          <path class="sky-air-line l2" d="M28 300 C 18 230, 26 150, 44 96"/>
+          <path class="sky-air-line l3" d="M364 374 C 382 288, 376 196, 348 102"/>
+          <path class="sky-air-line l4" d="M394 316 C 404 244, 396 168, 376 112"/>
+          <path class="sky-air-line l5" d="M126 418 C 116 368, 120 322, 134 278"/>
+          <path class="sky-air-line l6" d="M294 410 C 310 356, 308 304, 292 256"/>
+          <path class="sky-air-swirl s1" d="M74 152 C 52 136, 58 106, 84 114 C 102 120, 96 144, 78 138"/>
+          <path class="sky-air-swirl s2" d="M344 204 C 368 188, 362 158, 336 166 C 318 172, 324 196, 340 190"/>
+        </svg>
+        <img src="/media/sky-fall.webp" alt="" width="682" height="700" fetchpriority="high">
+      </div>
+    </div>
+
+    <section class="sky-hero" id="sky-hero" aria-labelledby="hero-title">
+      <img class="sky-cloud sky-cloud-h1" src="/media/sky-cloud-wide.webp" alt="" width="960" height="420">
+      <h1 class="sky-giant-word" id="hero-title">ASHUTOSH</h1>
+      <img class="sky-cloud sky-cloud-h2" src="/media/sky-cloud-puff.webp" alt="" width="680" height="340">
+      <img class="sky-cloud sky-cloud-h3" src="/media/sky-cloud-wide.webp" alt="" width="960" height="420">
+      <div class="sky-chair-anchor" aria-hidden="true">
+        <img src="/media/sky-chair.webp" alt="" width="405" height="720" fetchpriority="high">
+      </div>
+      <div class="sky-hero-bar section-pad">
+        <p class="sky-hero-role"><span>&lt;/&gt;</span> SOFTWARE DEVELOPER</p>
       </div>
     </section>
-    ${workSection()}
-    <section class="home-practice section-pad" aria-labelledby="home-practice-title"><div class="section-rail"><span>02 / SKILLS</span><a href="/practice/">View all skills</a></div><div class="home-practice-heading" data-reveal><h2 id="home-practice-title">How I think.<br><em>How I create.</em></h2><p>My interests connect software, electronics,<br>and learning with a community.</p></div><div class="home-practice-grid">${practices.map(p => `<article data-reveal><span class="eyebrow">${p.number}</span><h3>${p.title}</h3><p>${p.text}</p></article>`).join('')}</div></section>
-    ${invitation(true)}${footer()}
+
+    <section class="sky-about section-pad" id="sky-about" aria-labelledby="sky-about-title">
+      <img class="sky-cloud sky-cloud-a1" src="/media/sky-cloud-puff.webp" alt="" width="680" height="340" loading="lazy">
+      <div class="sky-sticker sky-sticker-chip" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="14" y="14" width="36" height="36" rx="7" fill="#1d242c" stroke="#0f1419" stroke-width="2"/>
+          <rect x="22" y="22" width="20" height="20" rx="3" fill="#2b3540" stroke="#f0b429" stroke-width="1.6"/>
+          <path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8" stroke="#1d242c" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="3.2" fill="#f0b429"/>
+        </svg>
+      </div>
+      <div class="sky-about-inner" data-reveal>
+        <p class="sky-eyebrow">ABOUT ME</p>
+        <h2 id="sky-about-title">A life behind<br>code &amp; circuits.</h2>
+        <p class="sky-about-lead">I’m Ashutosh, a second-year ECE student at BTKIT working across full-stack development, microcontrollers, and on-device AI. I build tools that take friction out of campus and event workflows, and hardware experiments where code meets the physical world.</p>
+        <a href="#work" class="sky-inline-link">See what I’ve built <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="sky-sticker sky-sticker-term" aria-hidden="true">
+        <div class="sky-term-top"><i></i><i></i><i></i></div>
+        <div class="sky-term-body"><span>&gt;_</span><b>esp32 · react</b></div>
+      </div>
+    </section>
+
+    <section class="sky-work section-pad" id="work" aria-labelledby="sky-work-title">
+      <img class="sky-cloud sky-cloud-w1" src="/media/sky-cloud-wide.webp" alt="" width="960" height="420" loading="lazy">
+      <img class="sky-cloud sky-cloud-w2" src="/media/sky-cloud-puff.webp" alt="" width="680" height="340" loading="lazy">
+      <div class="sky-work-head" data-reveal>
+        <h2 id="sky-work-title">Selected work.</h2>
+        <p>From live event QR workspaces and campus attendance to an in-browser neural model.</p>
+      </div>
+      <div class="sky-card-grid">${skyWorkCards()}</div>
+    </section>
+
+    <section class="sky-experience section-pad" id="sky-experience" aria-labelledby="sky-exp-title">
+      <img class="sky-cloud sky-cloud-e1" src="/media/sky-cloud-puff.webp" alt="" width="680" height="340" loading="lazy">
+      <img class="sky-cloud sky-cloud-e2" src="/media/sky-cloud-wide.webp" alt="" width="960" height="420" loading="lazy">
+      <div class="sky-exp-head" data-reveal>
+        <p class="sky-eyebrow">HOW I GROW</p>
+        <h2 id="sky-exp-title">Experience.</h2>
+      </div>
+      <div class="sky-exp-stage">
+        <svg class="sky-flight-svg" viewBox="0 0 1200 1040" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path id="sky-flight-path" d="M 935 40 C 955 240, 235 280, 245 505 C 255 725, 885 755, 845 995" stroke="#1e283522" stroke-width="2" stroke-dasharray="8 11" stroke-linecap="round"/>
+          <path id="sky-flight-trail" d="M 935 40 C 955 240, 235 280, 245 505 C 255 725, 885 755, 845 995" stroke="#1e283578" stroke-width="2.2" stroke-dasharray="9 11" stroke-linecap="round"/>
+          <g transform="translate(805 180) rotate(-25)" stroke="#1e283599" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M0 10 L22 0 L13 20 L10 12 Z"/><path d="M22 0 L10 12"/>
+          </g>
+          <circle cx="935" cy="40" r="5" fill="#eef6fc" stroke="#1e2835" stroke-width="2"/>
+          <circle cx="245" cy="505" r="5" fill="#eef6fc" stroke="#1e2835" stroke-width="2"/>
+          <circle cx="845" cy="995" r="5" fill="#eef6fc" stroke="#1e2835" stroke-width="2"/>
+        </svg>
+
+        <article class="sky-milestone sky-ms-right" data-reveal>
+          <span class="sky-ms-date">MAY — SEP 2026</span>
+          <h3>Google Student Ambassador</h3>
+          <p class="sky-ms-org">Campus Community &amp; Technical Meets</p>
+          <p class="sky-ms-desc">Hosted student meets and hands-on sessions, building communication and technical leadership across campus.</p>
+          <div class="sky-ms-tags"><span>Community</span><span>Workshops</span></div>
+        </article>
+
+        <article class="sky-milestone sky-ms-left" data-reveal>
+          <span class="sky-ms-date">LEADERSHIP · PRESENT</span>
+          <h3>Club Lead &amp; Web Architect</h3>
+          <p class="sky-ms-org">CYGNUS Technical Club</p>
+          <p class="sky-ms-desc">Running BTKIT’s technical club and engineering its web platform for projects, events, member directory, and applications.</p>
+          <div class="sky-ms-tags"><span>React</span><span>PostgreSQL</span><span>Leadership</span></div>
+        </article>
+
+        <article class="sky-milestone sky-ms-center" data-reveal>
+          <span class="sky-ms-date">${profile.year.toUpperCase()} · B.TECH</span>
+          <h3>Electronics &amp; Communication Engineering</h3>
+          <p class="sky-ms-org">${profile.college}</p>
+          <p class="sky-ms-desc">Combining core electronics and robotics coursework with full-stack software and in-browser AI experiments like Qelzo.</p>
+          <div class="sky-ms-tags"><span>C / C++</span><span>ESP32 &amp; Robotics</span><span>Qelzo AI</span></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="sky-horizon-bridge" aria-hidden="true"></div>
+
+    <section class="sky-landing section-pad" id="sky-landing" aria-labelledby="sky-land-title">
+      <img class="sky-cloud sky-cloud-night1" src="/media/sky-cloud-wide.webp" alt="" width="960" height="420" loading="lazy">
+      <img class="sky-cloud sky-cloud-night2" src="/media/sky-cloud-puff.webp" alt="" width="680" height="340" loading="lazy">
+      <div class="sky-landing-main">
+        <div class="sky-landing-copy">
+          <p class="sky-eyebrow">GET IN TOUCH</p>
+          <h2 id="sky-land-title">Let’s build<br>something<span>.</span></h2>
+        </div>
+      </div>
+      <div class="sky-dino-wrap">
+        <div class="sky-dino-stage" role="button" tabindex="0" aria-label="Pixel Dino runner game — press Space or click to jump">
+          <canvas class="sky-dino-canvas" width="1120" height="132"></canvas>
+        </div>
+        <div class="sky-ground-line" aria-hidden="true"></div>
+        <footer class="sky-footer-bar">
+          <a href="mailto:${profile.email}">${profile.email}</a>
+          <div class="sky-footer-links">
+            <a href="${profile.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="/practice/">Skills →</a>
+            <a href="/about/">About →</a>
+            <a href="/contact/">Contact →</a>
+          </div>
+          <button type="button" class="sky-top-btn" data-top>Back to chair ↑</button>
+        </footer>
+      </div>
+    </section>
   </div>`;
 }
 export function workPage() { return `<div class="inner-page">${workSection(true)}${invitation()}${footer()}</div>`; }
@@ -71,6 +202,6 @@ export function contactPage() {
 export function projectPage(slug) {
   const p = projects.find(x => x.slug === slug); if (!p) return notFound();
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
-  return `<div class="inner-page project-page"><section class="case-heading section-pad"><a href="/work/" class="text-link">Back to work</a><h1>${p.title}</h1><div><p>${p.description}</p><span class="eyebrow">${p.label} / ASHUTOSH YADAV</span></div></section><figure class="case-cover"><img src="/media/${p.image}" alt="${p.caption}"><figcaption>${p.caption}</figcaption></figure><section class="case-overview section-pad"><div class="case-meta"><div><small>COLLECTION</small><span>${p.collection}</span></div><div><small>FOCUS</small><span>${p.type}</span></div><div><small>STATUS</small><span>${p.status}</span></div></div><div class="case-story"><p class="eyebrow">01 / THE IDEA</p><h2>What I wanted<br><em>to explore.</em></h2><p>${p.idea}</p><div class="case-project-links"><a href="${p.href}" target="_blank" rel="noopener noreferrer" class="text-link">${p.linkLabel}</a>${p.repo !== p.href ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="text-link">Source on GitHub</a>` : ''}</div></div></section><section class="case-detail section-pad"><div class="section-rail"><span>02 / A CLOSER LOOK</span><span>THE DETAILS</span></div><div class="case-detail-grid"><div class="detail-image"><img src="/media/${p.image}" alt="${p.caption}" loading="lazy"></div><div><h3>${p.detailTitle}</h3><p>${p.detail}</p><ol>${p.points.map(point => `<li>${point}</li>`).join('')}</ol><p class="disclosure">${p.note}</p></div></div></section><a class="next-project section-pad" href="/work/${next.slug}/"><span class="eyebrow">KEEP EXPLORING</span><h2>${next.title}</h2></a>${footer()}</div>`;
+  return `<div class="inner-page project-page"><section class="case-heading section-pad"><a href="/work/" class="text-link">Back to work</a><h1>${p.title}</h1><div><p>${p.description}</p><span class="eyebrow">${p.label} / ASHUTOSH YADAV</span></div></section><figure class="case-cover"><img src="/media/${p.image}" alt="${p.caption}"><figcaption>${p.caption}</figcaption></figure><section class="case-overview section-pad"><div class="case-meta"><div><small>COLLECTION</small><span>${p.collection}</span></div><div><small>FOCUS</small><span>${p.type}</span></div><div><small>STATUS</small><span>${p.status}</span></div></div><div class="case-story"><p class="eyebrow">01 / THE IDEA</p><h2>What I wanted<br><em>to explore.</em></h2><p>${p.idea}</p><div class="case-project-links">${p.openAI ? `<button type="button" class="text-link" data-open-ai>${p.linkLabel}</button><a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="text-link">Source on GitHub</a>` : `<a href="${p.href}" target="_blank" rel="noopener noreferrer" class="text-link">${p.linkLabel}</a>${p.repo !== p.href ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="text-link">Source on GitHub</a>` : ''}`}</div></div></section><section class="case-detail section-pad"><div class="section-rail"><span>02 / A CLOSER LOOK</span><span>THE DETAILS</span></div><div class="case-detail-grid"><div class="detail-image"><img src="/media/${p.image}" alt="${p.caption}" loading="lazy"></div><div><h3>${p.detailTitle}</h3><p>${p.detail}</p><ol>${p.points.map(point => `<li>${point}</li>`).join('')}</ol><p class="disclosure">${p.note}</p></div></div></section><a class="next-project section-pad" href="/work/${next.slug}/"><span class="eyebrow">KEEP EXPLORING</span><h2>${next.title}</h2></a>${footer()}</div>`;
 }
 export function notFound() { return `<section class="not-found section-pad"><p class="eyebrow">404 / A SMALL DETOUR</p><h1>Something else<br>is waiting.</h1><a class="button-dark" href="/">Back to the beginning</a></section>${footer()}`; }
