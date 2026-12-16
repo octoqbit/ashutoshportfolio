@@ -6,7 +6,6 @@ import { setupWorkMotion, beginProjectFlight } from './work-motion.js';
 import { createProjectTransition } from './project-transition.js';
 import { createPageTransition } from './page-transition.js';
 import { home, workPage, aboutPage, practicePage, contactPage, projectPage, notFound } from './pages.js';
-import { projects } from './content.js';
 import { normalizePath } from './motion.js';
 import { setupFooterSmoke } from './footer-smoke.js';
 import { setupAIDrawer } from './ai-drawer.js';
@@ -174,8 +173,7 @@ function render(path) {
   const pages = { '/': home, '/work/': workPage, '/about/': aboutPage, '/practice/': practicePage, '/contact/': contactPage };
   const projectMatch = route.match(/^\/work\/([^/]+)\/$/);
   main.innerHTML = pages[route] ? pages[route]() : projectMatch ? projectPage(projectMatch[1]) : notFound();
-  const titles = { '/': 'Personal Portfolio', '/work/': 'My Work', '/about/': 'About Me', '/practice/': 'Skills', '/contact/': 'Contact' };
-  document.title = `${titles[route] || projects.find(project => project.slug === projectMatch?.[1])?.title || 'Page Not Found'} — Ashutosh Yadav`;
+  document.title = 'Ashutosh Yadav';
   $$('.desktop-nav a').forEach(link => {
     if (route.startsWith(link.pathname)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

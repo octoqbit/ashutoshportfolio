@@ -51,8 +51,18 @@ test('header pill, favicon, and intro overlay all share the geometric A logo mar
   assert.ok(headerMatch.includes('class="brand"'));
   assert.ok(!headerMatch.includes('<span>ASHUTOSH</span>'));
 
-  const favicon = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
-  assert.ok(favicon.includes('M20 6 7 31h5.6L22.8 11.38'), 'Favicon uses the new geometric A mark');
+  // Browser tab title must strictly be "Ashutosh" with cache-busted multi-format A-logo favicons
+  assert.ok(indexHtml.includes('<title>Ashutosh Yadav</title>'), 'HTML shell title is strictly Ashutosh Yadav');
+  assert.ok(indexHtml.includes('href="/ashutosh-icon.svg?v=4"'), 'Uses cache-busted SVG tab icon URL');
+  assert.ok(indexHtml.includes('href="/favicon-32.png?v=4"'), 'Includes PNG tab icon fallback');
+  assert.ok(indexHtml.includes('href="/favicon.ico?v=4"'), 'Includes ICO tab icon fallback');
+
+  const mainJs = await readFile(new URL('../main.js', import.meta.url), 'utf8');
+  assert.ok(mainJs.includes("document.title = 'Ashutosh Yadav'"), 'Router keeps browser tab text strictly as Ashutosh Yadav');
+  assert.ok(!mainJs.includes('— Ashutosh Yadav'), 'Router does not append extra text to tab title');
+
+  const favicon = await readFile(new URL('../public/ashutosh-icon.svg', import.meta.url), 'utf8');
+  assert.ok(favicon.includes('M20 5.6 6.6 31.4'), 'Tab icon SVG uses the new geometric A mark');
 });
 
 test('A-logo formation intro plays, docks into header brand, and finishes cleanly (or skips on reduced motion)', () => {
