@@ -54,14 +54,6 @@ It's written in vanilla JavaScript (no framework), with Three.js only where WebG
 | **CYGNUS** | Website for the technical club I run: projects, events, members | React · PostgreSQL | [Live](https://cygnusclub.vercel.app) · [Code](https://github.com/octoqbit/cygnus.club) |
 | **Qelzo** 🚧 | In-browser neural engine and Vision Lab, still in progress | JavaScript · Python (training) | Try it with the **Ask Qelzo** button on the site |
 
-## ✦ Experience
-
-- **Google Student Ambassador** (May – Sep 2026): hosted student meets and hands-on sessions on campus.
-- **Club Lead & Web Architect, CYGNUS**: running BTKIT's technical club and building its web platform.
-- **Cisco: Introduction to IoT** certification.
-- **B.Tech, Electronics & Communication Engineering**, BTKIT (second year).
-
-**Toolkit:** C · C++ · React · PostgreSQL · Git · ESP32 · Arduino · Robotics · Canva · CapCut
 
 ## ✦ Built with
 
